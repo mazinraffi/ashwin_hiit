@@ -1,0 +1,459 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   RESET & CUSTOM PROPERTIES
+   ══════════════════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0f1a;
+  --card: rgba(255, 255, 255, 0.055);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --text: #fff;
+  --text-dim: rgba(255, 255, 255, 0.55);
+
+  --high: #ff4757;
+  --high-glow: rgba(255, 71, 87, 0.35);
+
+  --low: #2ed573;
+  --low-glow: rgba(46, 213, 115, 0.35);
+
+  --countdown: #eccc68;
+  --countdown-glow: rgba(236, 204, 104, 0.35);
+
+  --complete: #f9ca24;
+
+  --paused: rgba(255, 255, 255, 0.4);
+
+  --radius: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── root container (max-width keeps it mobile-shaped on desktop) ── */
+.app {
+  width: 100%;
+  max-width: 400px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   INPUT PANEL
+   ══════════════════════════════════════════════════════════════════════════ */
+.input-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── title & subtitle ──────────────────────────────────────────────── */
+.app-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 7px;
+  background: linear-gradient(135deg, var(--high), #a29bfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-subtitle {
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: -14px; /* tighten the gap that .input-panel gap adds */
+}
+
+/* ── input-group card ──────────────────────────────────────────────── */
+.input-group {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 18px 16px 16px;
+}
+
+.input-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 14px;
+}
+
+.label-high   { color: var(--high); }
+.label-low    { color: var(--low); }
+.label-neutral { color: var(--text-dim); }
+
+/* ── stepper row ───────────────────────────────────────────────────── */
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* the colon between minutes and seconds */
+.time-sep {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin: 0 2px;
+  /* push the colon down so it lines up with the centre of the stepper value */
+  padding-bottom: 22px;
+}
+
+/* ── stepper (reusable +/− widget) ─────────────────────────────────── */
+.stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepper-controls {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.stepper-btn {
+  width: 42px;
+  height: 46px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  /* prevent mobile tap-highlight */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stepper-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.stepper-value {
+  min-width: 46px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper-label {
+  margin-top: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ── validation error banner ───────────────────────────────────────── */
+.error-msg {
+  width: 100%;
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--high);
+  text-align: center;
+}
+
+/* ── GO button ─────────────────────────────────────────────────────── */
+.go-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 7px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px var(--high-glow);
+  transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.go-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 30px var(--high-glow);
+}
+
+.go-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.go-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TIMER SCREEN  (shown while countdown / high / low / complete / paused)
+   ══════════════════════════════════════════════════════════════════════════ */
+.timer-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+}
+
+/* ── phase label (colour-keyed) ────────────────────────────────────── */
+.phase-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  transition: color 0.35s;
+}
+
+.phase-high      .phase-label { color: var(--high); }
+.phase-low       .phase-label { color: var(--low); }
+.phase-countdown .phase-label { color: var(--countdown); }
+.phase-complete  .phase-label { color: var(--complete); }
+.phase-paused    .phase-label { color: var(--paused); }
+
+/* ── ring wrapper ──────────────────────────────────────────────────── */
+.ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+/* SVG itself – rotated so the arc starts at 12 o'clock */
+.ring-svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+/* static grey background arc */
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 10;
+}
+
+/* animated coloured foreground arc */
+.ring-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  /* dasharray / dashoffset driven inline by React; transition smooths the ticks */
+  transition: stroke-dashoffset 0.1s linear, stroke 0.35s ease;
+}
+
+.ring-high      { stroke: var(--high); }
+.ring-low       { stroke: var(--low); }
+.ring-countdown { stroke: var(--countdown); }
+.ring-complete  { stroke: var(--complete); }
+.ring-paused    { stroke: var(--paused); }
+
+/* ── value overlay (centred inside the ring) ───────────────────────── */
+.ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* mm:ss during high / low phases */
+.timer-num {
+  font-size: 3.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+}
+
+/* large integer during the 3-2-1 countdown – re-animated each second */
+.countdown-num {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--countdown);
+  animation: countdown-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes countdown-pop {
+  0%   { transform: scale(1.5); opacity: 0.4; }
+  60%  { transform: scale(0.95); }
+  100% { transform: scale(1);   opacity: 1;   }
+}
+
+/* ── set progress label (e.g. "Set 3 / 8") ────────────────────────── */
+.set-progress {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* ── completion graphic ────────────────────────────────────────────── */
+.complete-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.complete-big {
+  font-size: 3.8rem;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: var(--complete);
+}
+
+.complete-sub {
+  font-size: 1rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CONTROLS  (pause / resume / reset)
+   ══════════════════════════════════════════════════════════════════════════ */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.ctrl-btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.95);
+}
+
+/* pause */
+.ctrl-pause {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ctrl-pause:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* resume */
+.ctrl-resume {
+  background: var(--low);
+  color: #0f0f1a;
+}
+
+.ctrl-resume:hover {
+  opacity: 0.88;
+}
+
+/* reset */
+.ctrl-reset {
+  background: rgba(255, 71, 87, 0.12);
+  color: var(--high);
+  border: 1px solid rgba(255, 71, 87, 0.25);
+}
+
+.ctrl-reset:hover {
+  background: rgba(255, 71, 87, 0.22);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESET-CONFIRMATION MODAL
+   ══════════════════════════════════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: #1c1c2e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 32px 28px;
+  max-width: 300px;
+  width: 90%;
+  text-align: center;
+}
+
+.modal-question {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+
+.modal-btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.modal-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.modal-btn:hover {
+  opacity: 0.82;
+}
+
+.modal-btn-yes {
+  background: var(--high);
+  color: #fff;
+}
+
+.modal-btn-no {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
